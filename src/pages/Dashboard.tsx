@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Upload, Shield, Clock, CheckCircle, AlertTriangle, BarChart3, FileText, Users } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -12,6 +13,7 @@ interface DashboardProps {
 }
 
 export default function Dashboard({ userRole = 'student' }: DashboardProps) {
+  const navigate = useNavigate();
   const [userName] = useState('Alex Chen');
 
   const stats = {
@@ -85,6 +87,11 @@ export default function Dashboard({ userRole = 'student' }: DashboardProps) {
               <Button 
                 variant="secondary" 
                 className="transition-bounce hover:shadow-medium"
+                onClick={() => {
+                  if (userRole === 'student' || userRole === 'university') navigate('/upload');
+                  else if (userRole === 'employer') navigate('/upload');
+                  else if (userRole === 'admin') navigate('/admin');
+                }}
               >
                 {userRole === 'student' && 'Upload New Certificate'}
                 {userRole === 'university' && 'Issue Certificate'}
@@ -179,11 +186,19 @@ export default function Dashboard({ userRole = 'student' }: DashboardProps) {
             <CardContent className="space-y-3">
               {userRole === 'student' && (
                 <>
-                  <Button variant="outline" className="w-full justify-start transition-smooth hover:shadow-soft">
+                  <Button 
+                    variant="outline" 
+                    className="w-full justify-start transition-smooth hover:shadow-soft"
+                    onClick={() => navigate('/upload')}
+                  >
                     <Upload className="mr-2 h-4 w-4" />
                     Upload New Certificate
                   </Button>
-                  <Button variant="outline" className="w-full justify-start transition-smooth hover:shadow-soft">
+                  <Button 
+                    variant="outline" 
+                    className="w-full justify-start transition-smooth hover:shadow-soft"
+                    onClick={() => navigate('/history')}
+                  >
                     <FileText className="mr-2 h-4 w-4" />
                     View Verification History
                   </Button>
@@ -196,15 +211,27 @@ export default function Dashboard({ userRole = 'student' }: DashboardProps) {
               
               {userRole === 'university' && (
                 <>
-                  <Button variant="outline" className="w-full justify-start transition-smooth hover:shadow-soft">
+                  <Button 
+                    variant="outline" 
+                    className="w-full justify-start transition-smooth hover:shadow-soft"
+                    onClick={() => navigate('/upload')}
+                  >
                     <FileText className="mr-2 h-4 w-4" />
                     Issue New Certificate
                   </Button>
-                  <Button variant="outline" className="w-full justify-start transition-smooth hover:shadow-soft">
+                  <Button 
+                    variant="outline" 
+                    className="w-full justify-start transition-smooth hover:shadow-soft"
+                    onClick={() => navigate('/admin')}
+                  >
                     <Users className="mr-2 h-4 w-4" />
                     Manage Students
                   </Button>
-                  <Button variant="outline" className="w-full justify-start transition-smooth hover:shadow-soft">
+                  <Button 
+                    variant="outline" 
+                    className="w-full justify-start transition-smooth hover:shadow-soft"
+                    onClick={() => navigate('/admin')}
+                  >
                     <BarChart3 className="mr-2 h-4 w-4" />
                     View Analytics
                   </Button>
@@ -213,15 +240,27 @@ export default function Dashboard({ userRole = 'student' }: DashboardProps) {
 
               {userRole === 'employer' && (
                 <>
-                  <Button variant="outline" className="w-full justify-start transition-smooth hover:shadow-soft">
+                  <Button 
+                    variant="outline" 
+                    className="w-full justify-start transition-smooth hover:shadow-soft"
+                    onClick={() => navigate('/upload')}
+                  >
                     <Shield className="mr-2 h-4 w-4" />
                     Verify Candidate
                   </Button>
-                  <Button variant="outline" className="w-full justify-start transition-smooth hover:shadow-soft">
+                  <Button 
+                    variant="outline" 
+                    className="w-full justify-start transition-smooth hover:shadow-soft"
+                    onClick={() => navigate('/admin')}
+                  >
                     <Users className="mr-2 h-4 w-4" />
                     Candidate Database
                   </Button>
-                  <Button variant="outline" className="w-full justify-start transition-smooth hover:shadow-soft">
+                  <Button 
+                    variant="outline" 
+                    className="w-full justify-start transition-smooth hover:shadow-soft"
+                    onClick={() => navigate('/history')}
+                  >
                     <FileText className="mr-2 h-4 w-4" />
                     Generate Report
                   </Button>
