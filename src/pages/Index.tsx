@@ -32,8 +32,8 @@ const Index = () => {
               <Link to="/login" className="text-sm text-muted-foreground hover:text-primary transition-smooth">
                 Pricing
               </Link>
-              <Link to="/login" className="text-sm text-muted-foreground hover:text-primary transition-smooth">
-                About
+              <Link to="/admin" className="text-sm text-muted-foreground hover:text-primary transition-smooth">
+                Admin
               </Link>
             </div>
             <Link to="/login">

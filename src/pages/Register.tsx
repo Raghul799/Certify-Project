@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Shield, Mail, Lock, User, Building, ArrowRight, CheckCircle } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -6,10 +6,14 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Separator } from '@/components/ui/separator';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '@/contexts/AuthContext';
+import { toast } from 'sonner';
 import heroImage from '@/assets/hero-certificate.jpg';
 
 export default function Register() {
+  const navigate = useNavigate();
+  const { signUp, user, hasRole } = useAuth();
   const [isLoading, setIsLoading] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
@@ -20,15 +24,50 @@ export default function Register() {
     organization: ''
   });
 
+  // Redirect authenticated users
+  useEffect(() => {
+    if (user) {
+      if (hasRole('admin')) {
+        navigate('/admin');
+      } else {
+        navigate('/dashboard');
+      }
+    }
+  }, [user, hasRole, navigate]);
+
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
+    
+    if (formData.password !== formData.confirmPassword) {
+      toast.error('Passwords do not match');
+      return;
+    }
+
+    if (formData.password.length < 6) {
+      toast.error('Password must be at least 6 characters');
+      return;
+    }
+
     setIsLoading(true);
     
-    // Simulate registration process
-    await new Promise(resolve => setTimeout(resolve, 2000));
-    
-    setIsLoading(false);
-    // Redirect logic would go here
+    try {
+      const { error } = await signUp(formData.email, formData.password, {
+        name: formData.name,
+        role: formData.role,
+        organization: formData.organization
+      });
+      
+      if (error) {
+        toast.error('Registration failed: ' + error.message);
+      } else {
+        toast.success('Registration successful! Please check your email to verify your account.');
+      }
+    } catch (error) {
+      console.error('Registration failed:', error);
+      toast.error('An unexpected error occurred');
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (

@@ -1,14 +1,27 @@
 import { useState } from 'react';
-import { BarChart3, Users, Shield, AlertTriangle, TrendingUp, Building, FileText, Settings } from 'lucide-react';
+import { useAuth } from '@/contexts/AuthContext';
+import { BarChart3, Users, Shield, AlertTriangle, TrendingUp, Building, FileText, Settings, LogOut, User } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { AppLayout } from '@/components/AppLayout';
+import { toast } from 'sonner';
+import { useNavigate } from 'react-router-dom';
 
 export default function AdminPanel() {
-  const [userName] = useState('System Administrator');
+  const { user, profile, signOut } = useAuth();
+  const navigate = useNavigate();
+  
+  const handleSignOut = async () => {
+    const { error } = await signOut();
+    if (error) {
+      toast.error('Error signing out: ' + error.message);
+    } else {
+      toast.success('Signed out successfully');
+      navigate('/');
+    }
+  };
 
   const systemStats = [
     { title: 'Total Users', value: '15,647', change: '+543', icon: Users, trend: 'up' },
@@ -52,7 +65,35 @@ export default function AdminPanel() {
   ];
 
   return (
-    <AppLayout userRole="admin" userName={userName}>
+    <div className="min-h-screen bg-background">
+      {/* Admin Header */}
+      <div className="border-b border-border bg-background/95 backdrop-blur">
+        <div className="container mx-auto px-6 py-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-4">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg gradient-primary">
+                <Shield className="h-6 w-6 text-white" />
+              </div>
+              <div>
+                <h1 className="text-2xl font-bold">Admin Panel</h1>
+                <p className="text-sm text-muted-foreground">Certify System Administration</p>
+              </div>
+            </div>
+            
+            <div className="flex items-center space-x-4">
+              <div className="flex items-center space-x-2 text-sm">
+                <User className="h-4 w-4" />
+                <span>{profile?.name || user?.email || 'Admin'}</span>
+              </div>
+              <Button variant="outline" onClick={handleSignOut}>
+                <LogOut className="h-4 w-4 mr-2" />
+                Sign Out
+              </Button>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div className="p-6 space-y-6">
         
         {/* Header */}
@@ -346,6 +387,6 @@ export default function AdminPanel() {
         </Tabs>
 
       </div>
-    </AppLayout>
+    </div>
   );
 }

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Shield, Mail, Lock, Eye, EyeOff, ArrowRight } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -6,10 +6,13 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
 import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '@/contexts/AuthContext';
+import { toast } from 'sonner';
 import heroImage from '@/assets/hero-certificate.jpg';
 
 export default function Login() {
   const navigate = useNavigate();
+  const { signIn, user, hasRole } = useAuth();
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [formData, setFormData] = useState({
@@ -17,18 +20,32 @@ export default function Login() {
     password: ''
   });
 
+  // Redirect authenticated users
+  useEffect(() => {
+    if (user) {
+      if (hasRole('admin')) {
+        navigate('/admin');
+      } else {
+        navigate('/dashboard');
+      }
+    }
+  }, [user, hasRole, navigate]);
+
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
     
     try {
-      // Simulate login process
-      await new Promise(resolve => setTimeout(resolve, 2000));
+      const { error } = await signIn(formData.email, formData.password);
       
-      // Redirect to dashboard after successful login
-      navigate('/dashboard');
+      if (error) {
+        toast.error('Login failed: ' + error.message);
+      } else {
+        toast.success('Login successful!');
+      }
     } catch (error) {
       console.error('Login failed:', error);
+      toast.error('An unexpected error occurred');
     } finally {
       setIsLoading(false);
     }
