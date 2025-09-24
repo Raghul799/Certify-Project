@@ -326,7 +326,7 @@ const Index = () => {
 
           <div className="border-t border-border mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
             <p className="text-sm text-muted-foreground">
-              © 2024 Certify. All rights reserved.
+              © 2025 Certify. All rights to be reserved.
             </p>
             <div className="flex space-x-6 mt-4 md:mt-0">
               <Link to="/login" className="text-sm text-muted-foreground hover:text-primary transition-smooth">
