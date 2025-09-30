@@ -5,6 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuSeparator, DropdownMenuLabel } from '@/components/ui/dropdown-menu';
 import { DarkModeToggle } from './DarkModeToggle';
+import { useAuth } from '@/contexts/AuthContext';
 
 interface NavbarProps {
   userRole?: 'student' | 'university' | 'employer' | 'admin';
@@ -13,10 +14,20 @@ interface NavbarProps {
 
 export function Navbar({ userRole = 'student', userName = 'John Doe' }: NavbarProps) {
   const navigate = useNavigate();
+  const { signOut } = useAuth();
   
-  const handleLogout = () => {
-    // Clear any stored user data here
-    navigate('/login');
+  const handleLogout = async () => {
+    try {
+      const { error } = await signOut();
+      if (error) {
+        console.error('Error signing out:', error);
+      }
+      navigate('/login');
+    } catch (error) {
+      console.error('Error during logout:', error);
+      // Still navigate to login even if there's an error
+      navigate('/login');
+    }
   };
 
   return (

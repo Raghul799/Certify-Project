@@ -13,6 +13,10 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import AdminPanel from "./pages/AdminPanel";
 import NotFound from "./pages/NotFound";
+import CertificateTestPage from "./components/CertificateTestPage";
+import FileUploadTestPage from "./components/FileUploadTestPage";
+import OCRTestPage from "./components/OCRTestPage";
+import { FraudDetectionTestPage } from "./components/FraudDetectionTestPage";
 
 const queryClient = new QueryClient();
 
@@ -22,7 +26,12 @@ const App = () => (
       <AuthProvider>
         <Toaster />
         <Sonner />
-        <BrowserRouter>
+        <BrowserRouter
+          future={{
+            v7_startTransition: true,
+            v7_relativeSplatPath: true
+          }}
+        >
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/login" element={<Login />} />
@@ -40,6 +49,26 @@ const App = () => (
             <Route path="/history" element={
               <ProtectedRoute>
                 <History />
+              </ProtectedRoute>
+            } />
+            <Route path="/test" element={
+              <ProtectedRoute>
+                <CertificateTestPage />
+              </ProtectedRoute>
+            } />
+            <Route path="/test-upload" element={
+              <ProtectedRoute>
+                <FileUploadTestPage />
+              </ProtectedRoute>
+            } />
+            <Route path="/test-ocr" element={
+              <ProtectedRoute>
+                <OCRTestPage />
+              </ProtectedRoute>
+            } />
+            <Route path="/test-fraud" element={
+              <ProtectedRoute>
+                <FraudDetectionTestPage />
               </ProtectedRoute>
             } />
             <Route path="/admin" element={

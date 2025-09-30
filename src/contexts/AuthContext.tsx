@@ -121,8 +121,26 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   const signOut = async () => {
-    const { error } = await supabase.auth.signOut();
-    return { error };
+    try {
+      const { error } = await supabase.auth.signOut({ scope: 'local' });
+      
+      // Clear local state immediately regardless of API response
+      setUser(null);
+      setSession(null);
+      setProfile(null);
+      setUserRoles([]);
+      
+      return { error };
+    } catch (error) {
+      // Clear local state even if the API call fails
+      setUser(null);
+      setSession(null);
+      setProfile(null);
+      setUserRoles([]);
+      
+      console.error('Error signing out:', error);
+      return { error };
+    }
   };
 
   const value = {

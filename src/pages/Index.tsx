@@ -26,6 +26,9 @@ const Index = () => {
           <div className="flex items-center space-x-4">
             <DarkModeToggle />
             <div className="hidden md:flex space-x-6">
+              <Link to="/test" className="text-sm text-muted-foreground hover:text-primary transition-smooth">
+                Test System
+              </Link>
               <Link to="/login" className="text-sm text-muted-foreground hover:text-primary transition-smooth">
                 Features
               </Link>
